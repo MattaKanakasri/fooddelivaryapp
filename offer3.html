@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>💰 Meals at ₹99 | FoodieExpress</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+/* 🌈 Background Animation with Particles */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6a00, #ee0979);
+  background-size: 300% 300%;
+  animation: gradientFlow 8s infinite alternate ease-in-out;
+  overflow-x: hidden;
+  transition: background 0.5s ease;
+}
+body.dark-mode {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #e0e0e0;
+}
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+#particles-js {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* 🧭 Header with Search Bar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  margin: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-size: 2em;
+  font-weight: 700;
+  color: #ffeb3b;
+  text-shadow: 0 0 15px #000;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.logo:hover {
+  transform: scale(1.05);
+}
+.nav {
+  display: flex;
+  align-items: center;
+}
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 600;
+  transition: 0.3s;
+  position: relative;
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 50%;
+  background: #ffeb3b;
+  transition: 0.3s;
+}
+.nav a:hover::after {
+  width: 100%;
+  left: 0;
+}
+.nav a:hover {
+  color: #ffeb3b;
+  transform: scale(1.1);
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin-left: 20px;
+}
+.search-bar input {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 25px 0 0 25px;
+  outline: none;
+  font-size: 1rem;
+}
+.search-bar button {
+  padding: 8px 15px;
+  border: none;
+  background: #ffeb3b;
+  color: #000;
+  border-radius: 0 25px 25px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.search-bar button:hover {
+  background: #ff9800;
+}
+#cartIcon {
+  position: relative;
+  margin-left: 20px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  transition: 0.3s;
+}
+#cartIcon:hover {
+  color: #ffeb3b;
+  transform: scale(1.2);
+}
+#cartCount {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #ff0000;
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  display: none;
+}
+#darkModeToggle {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  margin-left: 20px;
+  transition: 0.3s;
+}
+#darkModeToggle:hover {
+  color: #ffeb3b;
+  transform: scale(1.2);
+}
+
+/* 🍔 Hero Carousel with Countdown */
+.carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 25px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+}
+.carousel img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 25px;
+  transition: opacity 1s ease-in-out;
+}
+.carousel-caption {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fff;
+  background: rgba(0,0,0,0.4);
+  padding: 15px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  backdrop-filter: blur(5px);
+  border-radius: 0 0 25px 25px;
+  animation: fadeInUp 1s ease;
+}
+@keyframes fadeInUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.countdown {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0,0,0,0.6);
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.carousel-nav button {
+  background: rgba(0,0,0,0.5);
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: all;
+  transition: 0.3s;
+  margin: 0 20px;
+}
+.carousel-nav button:hover {
+  background: rgba(255,235,59,0.8);
+  color: #000;
+}
+
+/* 💰 Offers Grid with Scroll Animation */
+.offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin: 50px 30px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+.offers.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+.offer-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 30px rgba(255,255,255,0.2);
+  position: relative;
+  cursor: pointer;
+}
+.offer-card:hover {
+  transform: scale(1.08) translateY(-8px);
+  box-shadow: 0 0 40px #ffeb3b;
+}
+.offer-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 3px solid #ffeb3b;
+  transition: 0.3s;
+}
+.offer-card:hover img {
+  transform: scale(1.05);
+}
+.offer-content {
+  padding: 20px;
+}
+.offer-content h3 {
+  color: #ffeb3b;
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+.offer-content p {
+  font-size: 1rem;
+  opacity: 0.95;
+}
+.price {
+  background: linear-gradient(135deg, #ffeb3b, #ff9800);
+  color: #000;
+  font-weight: 700;
+  padding: 6px 15px;
+  border-radius: 25px;
+  display: inline-block;
+  margin-top: 10px;
+  animation: pulse 1.8s infinite alternate;
+}
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 10px #ffeb3b; }
+  100% { transform: scale(1.05); box-shadow: 0 0 25px #ff9800; }
+}
+button {
+  background: linear-gradient(135deg, #ffeb3b, #ff9800);
+  border: none;
+  border-radius: 25px;
+  color: #000;
+  padding: 10px 20px;
+  font-weight: 600;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px #ffeb3b;
+}
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255,255,255,0.8);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.fav-btn i {
+  color: #ff0000;
+}
+.fav-btn:hover {
+  background: #ffeb3b;
+}
+
+/* 🗣️ Testimonials Carousel */
+.testimonials {
+  margin: 50px 30px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+.testimonials.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+.testimonial-slider {
+  display: flex;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+}
+.testimonial {
+  min-width: 100%;
+  text-align: center;
+  transition: 0.5s;
+}
+.testimonial p {
+  font-style: italic;
+  font-size: 1.1rem;
+}
+.testimonial h4 {
+  color: #ffeb3b;
+  margin-top: 10px;
+}
+.slider-nav {
+  margin-top: 20px;
+}
+.slider-nav button {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  padding: 10px;
+  margin: 0 5px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.slider-nav button.active {
+  background: #ffeb3b;
+  color: #000;
+}
+
+/* 📧 Newsletter Section */
+.newsletter {
+  margin: 50px 30px;
+  background: rgba(255,255,255,0.1);
+  padding: 30px;
+  border-radius: 20px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+.newsletter.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+.newsletter h2 {
+  color: #ffeb3b;
+  margin-bottom: 20px;
+}
+.newsletter form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.newsletter input {
+  padding: 10px;
+  border: none;
+  border-radius: 25px;
+  outline: none;
+  flex: 1;
+  max-width: 300px;
+}
+.newsletter button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #ffeb3b;
+  color: #000;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.newsletter button:hover {
+  background: #ff9800;
+}
+
+/* 🔸 Footer */
+footer {
+  margin-top: 50px;
+  padding: 20px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 20px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+footer.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+footer p {
+  font-size: 0.9rem;
+  color: #eee;
+}
+.social-links {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.social-links a {
+  color: #fff;
+  font-size: 1.8rem;
+  transition: 0.3s;
+}
+.social-links a:hover {
+  color: #ffeb3b;
+  transform: scale(1.2);
+}
+
+/* 🏠 Floating Home Button */
+.floating {
+  position: fixed;
+  bottom: 40px;
+  right: 30px;
+  background: linear-gradient(135deg, #ffeb3b, #ff9800);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-size: 1.8rem;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+  box-shadow: 0 0 25px #ffeb3b;
+  transition: 0.3s;
+}
+.floating:hover {
+  transform: scale(1.1);
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Added: Toast notification */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #28a745;
+  color: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  z-index: 1001;
+  display: none;
+  animation: fadeIn 0.5s;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Added: Modal for order confirmation */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+}
+.modal-content {
+  background: rgba(255, 255, 255, 0.95);
+  margin: 15% auto;
+  padding: 20px;
+  border-radius: 20px;
+  width: 80%;
+  max-width: 400px;
+  text-align: center;
+  color: #000;
+}
+.modal-content h2 {
+  margin-bottom: 20px;
+}
+.modal-content button {
+  margin: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.confirm-btn {
+  background: #28a745;
+  color: #fff;
+}
+.cancel-btn {
+  background: #dc3545;
+  color: #fff;
+}
+
+/* Added: Loading spinner */
+.loading {
+  display: none;
+  position: fixed;
+  z-index: 1002;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #ffd700;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 15px;
+  }
+  .nav {
+    margin-top: 10px;
+  }
+  .search-bar {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+  .carousel img {
+    height: 300px;
+  }
+  .offers {
+    grid-template-columns: 1fr;
+    margin: 20px;
+  }
+  .testimonial-slider {
+    flex-direction: column;
+  }
+  .newsletter form {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<header>
+  <div class="logo" onclick="window.location.href='index.html'">💰 FoodieExpress</div>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="offer1.html">Big Offers</a>
+    <a href="offer2.html">Fast Delivery</a>
+    <a href="offer3.html">₹99 Meals</a>
+    <div class="search-bar">
+      <input type="text" placeholder="Search for food..." id="searchInput">
+      <button onclick="searchFood()"><i class="fas fa-search"></i></button>
+    </div>
+    <div id="cartIcon" onclick="window.location.href='cart.html'">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount">0</span>
+    </div>
+    <button id="darkModeToggle"><i class="fas fa-moon"></i></button>
+  </nav>
+</header>
+
+<!-- 🍔 Interactive Carousel with Countdown -->
+<div class="carousel">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7UeXNI7BkkWOhQSpYXgfJykCSQC0lruDroQ&s" class="slide" alt="Burger Combo">
+  <div class="carousel-caption">🍔 Enjoy Juicy Burgers at ₹99!</div>
+  <div class="countdown" id="countdown">Offer ends in: <span id="time">00:00:00  </div>
+  <div class="carousel-nav">
+    <button onclick="prevSlide()">&#10094;</button>
+    <button onclick="nextSlide()">&#10095;</button>
+  </div>
+</div>
+
+<section class="offers" id="offers">
+  <div class="offer-card" data-name="🍛 Desi Thali" data-price="99" data-image="https://www.shutterstock.com/shutterstock/photos/314284553/display_1500/stock-photo-mutton-biryani-with-traditional-sides-closeup-view-from-the-top-of-delicious-mutton-lamb-314284553.jpg">
+    <img src="https://www.shutterstock.com/shutterstock/photos/314284553/display_1500/stock-photo-mutton-biryani-with-traditional-sides-closeup-view-from-the-top-of-delicious-mutton-lamb-314284553.jpg" alt="Thali">
+    <button class="fav-btn" onclick="toggleFav(this)"><i class="far fa-heart"></i></button>
+    <div class="offer-content">
+      <h3>🍛 Desi Thali</h3>
+      <p>Complete Indian thali with 2 curries, roti, rice & dessert — only ₹99!</p>
+      <div class="price">₹99 Only</div>
+      <button onclick="orderNow(this)">Order Now</button>
+    </div>
+  </div>
+
+  <div class="offer-card" data-name="🍔 Combo Meal" data-price="99" data-image="https://t3.ftcdn.net/jpg/01/54/14/86/360_F_154148685_yvijeC6L2SFpvqFJ5H1lunPg40FzCAf1.jpg">
+    <img src="https://t3.ftcdn.net/jpg/01/54/14/86/360_F_154148685_yvijeC6L2SFpvqFJ5H1lunPg40FzCAf1.jpg" alt="Burger Meal">
+    <button class="fav-btn" onclick="toggleFav(this)"><i class="far fa-heart"></i></button>
+    <div class="offer-content">
+      <h3>🍔 Combo Meal</h3>
+      <p>Classic burger + fries + drink combo at just ₹99.</p>
+      <div class="price">₹99 Combo</div>
+      <button onclick="orderNow(this)">Order Now</button>
+    </div>
+  </div>
+
+  <div class="offer-card" data-name="🥗 Healthy Bowl" data-price="99" data-image="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="Veg Meals">
+    <button class="fav-btn" onclick="toggleFav(this)"><i class="far fa-heart"></i></button>
+    <div class="offer-content">
+      <h3>🥗 Healthy Bowl</h3>
+      <p>Fresh veggies, brown rice, and tangy sauces — only ₹99!</p>
+      <div class="price">₹99 Offer</div>
+      <button onclick="orderNow(this)">Order Now</button>
+    </div>
+  </div>
+
+  <!-- Additional Offer Cards for More Attractiveness -->
+  <div class="offer-card" data-name="🍕 Pizza Delight" data-price="99" data-image="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80" alt="Pizza">
+    <button class="fav-btn" onclick="toggleFav(this)"><i class="far fa-heart"></i></button>
+    <div class="offer-content">
+      <h3>🍕 Pizza Delight</h3>
+      <p>Cheesy pizza with toppings and a side salad — ₹99!</p>
+      <div class="price">₹99 Special</div>
+      <button onclick="orderNow(this)">Order Now</button>
+    </div>
+  </div>
+
+  <div class="offer-card" data-name="🍜 Noodle Bowl" data-price="99" data-image="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80" alt="Noodles">
+    <button class="fav-btn" onclick="toggleFav(this)"><i class="far fa-heart"></i></button>
+    <div class="offer-content">
+      <h3>🍜 Noodle Bowl</h3>
+      <p>Spicy noodles with veggies and protein — only ₹99!</p>
+      <div class="price">₹99 Bowl</div>
+      <button onclick="orderNow(this)">Order Now</button>
+    </div>
+  </div>
+
+  <div class="offer-card" data-name="🥤 Smoothie Pack" data-price="99" data-image="https://images.unsplash.com/photo-1505252585461-904348d2d7d9?auto=format&fit=crop&w=800&q=80">
+    <img src="https://www.asweetpeachef.com/wp-content/uploads/2018/01/smoothie-freezer-packs.jpg" alt="Smoothie">
+    <button class="fav-btn" onclick="toggleFav(this)"><i class="far fa-heart"></i></button>
+    <div class="offer-content">
+      <h3>🥤 Smoothie Pack</h3>
+      <p>Refreshing fruit smoothies with a healthy twist — ₹99!</p>
+      <div class="price">₹99 Refresh</div>
+      <button onclick="orderNow(this)">Order Now</button>
+    </div>
+
+  </div>
+  <div class="offer-card" data-name="🍩 Donut Delight Box" data-price="149">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgC8WVDINlPLnrChM7hPGp6AsK7lie7KTwXA&s" alt="Donut Delight">
+    <button class="fav-btn" onclick="toggleFav(this)"><i class="far fa-heart"></i></button>
+    <div class="offer-content">
+      <h3>🍩 Donut Delight Box</h3>
+      <p>Box of 6 soft and creamy donuts — just ₹149!</p>
+      <div class="price">₹149 Treat</div>
+      <button onclick="orderNow(this)">Order Now</button>
+    </div>
+  </div>
+
+  <div class="offer-card" data-name="🥗 Healthy Salad Bowl" data-price="129">
+    <img src="https://png.pngtree.com/thumb_back/fh260/background/20230611/pngtree-salad-with-vegetables-in-a-black-bowl-image_2962609.jpg" alt="Salad Bowl">
+    <button class="fav-btn" onclick="toggleFav(this)"><i class="far fa-heart"></i></button>
+    <div class="offer-content">
+      <h3>🥗 Healthy Salad Bowl</h3>
+      <p>Fresh greens, veggies, and toppings — eat clean for ₹129!</p>
+      <div class="price">₹129 Fresh</div>
+      <button onclick="orderNow(this)">Order Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- 🗣️ Testimonials Carousel -->
+<section class="testimonials" id="testimonials">
+  <h2 style="color: #ffeb3b; margin-bottom: 20px;">What Our Customers Say</h2>
+  <div class="testimonial-slider" id="testimonialSlider">
+    <div class="testimonial">
+      <p>"Amazing food at such a low price! The Desi Thali was delicious."</p>
+      <h4>- Rahul S.</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Fast delivery and great taste. Highly recommend the Combo Meal!"</p>
+      <h4>- Priya M.</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Healthy and affordable. The Bowl kept me energized all day."</p>
+      <h4>- Arjun K.</h4>
+    </div>
+    <!-- Additional Testimonials -->
+    <div class="testimonial">
+      <p>"Pizza was out of this world! Will order again."</p>
+      <h4>- Sneha R.</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Noodles were spicy and perfect. Love the deals!"</p>
+      <h4>- Karan T.</h4>
+    </div>
+  </div>
+  <div class="slider-nav">
+    <button onclick="showTestimonial(0)" class="active"></button>
+    <button onclick="showTestimonial(1)"></button>
+    <button onclick="showTestimonial(2)"></button>
+    <button onclick="showTestimonial(3)"></button>
+    <button onclick="showTestimonial(4)"></button>
+  </div>
+</section>
+
+<!-- 📧 Newsletter Section -->
+<section class="newsletter" id="newsletter">
+  <h2>Subscribe to Our Newsletter</h2>
+  <p>Get the latest offers and updates delivered to your inbox!</p>
+  <form onsubmit="subscribeNewsletter(event)">
+    <input type="email" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer id="footer">
+  <p>&copy; 2025 FoodieExpress. All rights reserved.</p>
+  <div class="social-links">
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+  </div>
+</footer>
+
+<div class="floating" onclick="window.location.href='index.html'">
+  <i class="fa-solid fa-home"></i>
+</div>
+
+<!-- Added: Toast notification -->
+<div id="toast" class="toast">Item added to cart!</div>
+
+<!-- Added: Modal for order confirmation -->
+<div id="orderModal" class="modal">
+  <div class="modal-content">
+    <h2>Add to cart? It's OK, press it goes to cart page to place order.</h2>
+    <button class="confirm-btn" onclick="confirmOrder()">Yes, Add to Cart</button>
+    <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- Added: Loading spinner -->
+<div id="loading" class="loading"></div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+// Particles.js Configuration
+particlesJS("particles-js", {
+  "particles": {
+    "number": {
+      "value": 80,
+      "density": {
+        "enable": true,
+        "value_area": 800
+      }
+    },
+    "color": {
+      "value": "#ffffff"
+    },
+    "shape": {
+      "type": "circle",
+      "stroke": {
+        "width": 0,
+        "color": "#000000"
+      },
+      "polygon": {
+        "nb_sides": 5
+      }
+    },
+    "opacity": {
+      "value": 0.5,
+      "random": false,
+      "anim": {
+        "enable": false,
+        "speed": 1,
+        "opacity_min": 0.1,
+        "sync": false
+      }
+    },
+    "size": {
+      "value": 3,
+      "random": true,
+      "anim": {
+        "enable": false,
+        "speed": 40,
+        "size_min": 0.1,
+        "sync": false
+      }
+    },
+    "line_linked": {
+      "enable": true,
+      "distance": 150,
+      "color": "#ffffff",
+      "opacity": 0.4,
+      "width": 1
+    },
+    "move": {
+      "enable": true,
+      "speed": 6,
+      "direction": "none",
+      "random": false,
+      "straight": false,
+      "out_mode": "out",
+      "bounce": false,
+      "attract": {
+        "enable": false,
+        "rotateX": 600,
+        "rotateY": 1200
+      }
+    }
+  },
+  "interactivity": {
+    "detect_on": "canvas",
+    "events": {
+      "onhover": {
+        "enable": true,
+        "mode": "repulse"
+      },
+      "onclick": {
+        "enable": true,
+        "mode": "push"
+      },
+      "resize": true
+    },
+    "modes": {
+      "grab": {
+        "distance": 400,
+        "line_linked": {
+          "opacity": 1
+        }
+      },
+      "bubble": {
+        "distance": 400,
+        "size": 40,
+        "duration": 2,
+        "opacity": 8,
+        "speed": 3
+      },
+      "repulse": {
+        "distance": 200,
+        "duration": 0.4
+      },
+      "push": {
+        "particles_nb": 4
+      },
+      "remove": {
+        "particles_nb": 2
+      }
+    }
+  },
+  "retina_detect": true
+});
+
+// Dark Mode Toggle
+const darkModeToggle = document.getElementById('darkModeToggle');
+darkModeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('dark-mode');
+  const icon = darkModeToggle.querySelector('i');
+  icon.classList.toggle('fa-moon');
+  icon.classList.toggle('fa-sun');
+});
+
+// Countdown Timer (Example: Ends on Dec 31, 2025)
+function updateCountdown() {
+  const now = new Date().getTime();
+  const endTime = new Date('2025-12-31T23:59:59').getTime();
+  const distance = endTime - now;
+  if (distance > 0) {
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    document.getElementById('time').innerHTML = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  } else {
+    document.getElementById('time').innerHTML = 'EXPIRED';
+  }
+}
+setInterval(updateCountdown, 1000);
+
+// Carousel Functions
+const slides = [
+  {
+    image: "https://m.media-amazon.com/images/I/71+UrregUpL.jpg",
+    caption: "🍔 Enjoy Juicy Burgers at ₹99!"
+  },
+  {
+    image: "https://thumbs.dreamstime.com/b/indian-vegetarian-food-flat-lay-white-rice-matar-paneer-naan-roti-aloo-gobi-delicious-bowls-plates-fresh-meal-rustic-387029432.jpg",
+    caption: "🍛 Get Full Meals at ₹99 Only!"
+  },
+  {
+    image: "https://t4.ftcdn.net/jpg/06/16/01/57/360_F_616015790_nx4OX726qiU8AHTNEgwf78rqs6PGFaT9.jpg",
+    caption: "🥗 Stay Fit, Eat Smart, ₹99 Healthy Bowls!"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80",
+    caption: "🍕 Delicious Pizzas at ₹99!"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    caption: "🍜 Flavorful Noodles at ₹99!"
+  }
+];
+
+let index = 0;
+const img = document.querySelector(".carousel img");
+const caption = document.querySelector(".carousel-caption");
+
+function showSlide(i) {
+  img.style.opacity = 0;
+  setTimeout(() => {
+    img.src = slides[i].image;
+    caption.textContent = slides[i].caption;
+    img.style.opacity = 1;
+  }, 700);
+}
+
+function nextSlide() {
+  index = (index + 1) % slides.length;
+  showSlide(index);
+}
+
+function prevSlide() {
+  index = (index - 1 + slides.length) % slides.length;
+  showSlide(index);
+}
+
+setInterval(nextSlide, 4000);
+
+// Search Functionality
+function searchFood() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const cards = document.querySelectorAll('.offer-card');
+  cards.forEach(card => {
+    const name = card.getAttribute('data-name').toLowerCase();
+    if (name.includes(query)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// Update Cart Count
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const cartCount = document.getElementById('cartCount');
+  cartCount.textContent = count;
+  if (count > 0) cartCount.style.display = 'block';
+  else cartCount.style.display = 'none';
+}
+updateCartCount();
+
+// Toggle Favorite
+function toggleFav(btn) {
+  const icon = btn.querySelector('i');
+  icon.classList.toggle('far');
+  icon.classList.toggle('fas');
+  // In a real app, save to favorites
+}
+
+// Added: Order Now functionality with modal confirmation
+let currentOffer = null;
+function orderNow(button) {
+  currentOffer = button.closest('.offer-card');
+  document.getElementById('orderModal').style.display = 'block';
+}
+
+function confirmOrder() {
+  if (currentOffer) {
+    // Show loading spinner
+    document.getElementById('loading').style.display = 'block';
+
+    // Simulate adding to cart (in a real app, send to server)
+    setTimeout(() => {
+      // Get offer details
+      const name = currentOffer.getAttribute('data-name');
+      const price = currentOffer.getAttribute('data-price');
+      const image = currentOffer.getAttribute('data-image');
+
+      // Retrieve existing cart from localStorage
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c => c.name === name);
+      if (existing) existing.quantity++;
+      else cart.push({ name, price, image, quantity: 1 });
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      // Update cart count
+      updateCartCount();
+
+      // Hide loading and modal
+      document.getElementById('loading').style.display = 'none';
+      closeModal();
+
+      // Show toast
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 3000);
+
+      // Redirect to cart page
+      window.location.href = 'cart.html';
+    }, 2000); // Simulate delay
+  }
+}
+
+function closeModal() {
+  document.getElementById('orderModal').style.display = 'none';
+  currentOffer = null;
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+  const modal = document.getElementById('orderModal');
+  if (event.target === modal) {
+    closeModal();
+  }
+};
+
+// Newsletter Subscription
+function subscribeNewsletter(event) {
+  event.preventDefault();
+  const email = event.target.querySelector('input').value;
+  // Simulate subscription
+  alert(`Subscribed with ${email}!`);
+  event.target.reset();
+}
+// Testimonials Slider
+let testimonialIndex = 0;
+const testimonials = document.querySelectorAll('.testimonial');
+const sliderNavButtons = document.querySelectorAll('.slider-nav button');
+
+function showTestimonial(i) {
+  testimonials.forEach((t, idx) => {
+    t.style.transform = `translateX(${(idx - i) * 100}%)`;
+  });
+  sliderNavButtons.forEach((btn, idx) => {
+    btn.classList.toggle('active', idx === i);
+  });
+  testimonialIndex = i;
+}
+
+setInterval(() => {
+  testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+  showTestimonial(testimonialIndex);
+}, 5000);
+
+// Scroll Animations using Intersection Observer
+const observerOptions = {
+  threshold: 0.1
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('animate');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('#offers, #testimonials, #newsletter, #footer').forEach(el => {
+  observer.observe(el);
+});
+
+// Additional Attractive Features
+
+// Smooth Scroll to Sections
+function smoothScrollTo(target) {
+  const element = document.querySelector(target);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+// Navigation Buttons — open actual pages smoothly
+document.querySelectorAll('.nav a').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault(); // stop default jump
+
+    const target = link.getAttribute('href');
+    document.body.style.opacity = '0'; // simple fade-out effect
+    setTimeout(() => {
+      window.location.href = target; // go to target page
+    }, 200);
+  });
+});
+
+
+// Parallax Effect on Scroll (for carousel)
+window.addEventListener('scroll', () => {
+  const scrolled = window.pageYOffset;
+  const carousel = document.querySelector('.carousel img');
+  carousel.style.transform = `translateY(${scrolled * 0.5}px)`;
+});
+
+// Typing Effect for Hero Caption (Optional Enhancement)
+function typeWriter(element, text, speed) {
+  let i = 0;
+  element.innerHTML = '';
+  function type() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    }
+  }
+  type();
+}
+
+// Apply typing effect to carousel caption on load
+window.addEventListener('load', () => {
+  const caption = document.querySelector('.carousel-caption');
+  typeWriter(caption, "🍔 Enjoy Juicy Burgers at ₹99!", 100);
+});
+
+// Lazy Loading for Images (Performance Boost)
+const images = document.querySelectorAll('img[data-src]');
+const imageObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const img = entry.target;
+      img.src = img.dataset.src;
+      img.classList.remove('lazy');
+      imageObserver.unobserve(img);
+    }
+  });
+});
+images.forEach(img => imageObserver.observe(img));
+
+// Notification for New Offers (Simulated)
+setTimeout(() => {
+  const toast = document.getElementById('toast');
+  toast.textContent = 'New Offer: Free Delivery on Orders Above ₹500!';
+  toast.style.display = 'block';
+  setTimeout(() => toast.style.display = 'none', 5000);
+}, 10000); // Show after 10 seconds
+
+// Voice Search Integration (Advanced Feature)
+if ('webkitSpeechRecognition' in window) {
+  const recognition = new webkitSpeechRecognition();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.lang = 'en-US';
+
+  document.getElementById('searchInput').addEventListener('focus', () => {
+    recognition.start();
+  });
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    document.getElementById('searchInput').value = transcript;
+    searchFood();
+  };
+
+  recognition.onerror = (event) => {
+    console.error('Speech recognition error:', event.error);
+  };
+}
+
+// Geolocation for Location-Based Offers (If permitted)
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition((position) => {
+    console.log('User location:', position.coords.latitude, position.coords.longitude);
+    // In a real app, use this to show location-based offers
+  });
+}
+
+// Accessibility: Keyboard Navigation for Carousel
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') prevSlide();
+  if (e.key === 'ArrowRight') nextSlide();
+});
+
+// Analytics Simulation (Track Clicks)
+document.addEventListener('click', (e) => {
+  if (e.target.matches('.offer-card button')) {
+    console.log('Order button clicked for:', e.target.closest('.offer-card').getAttribute('data-name'));
+    // Send to analytics
+  }
+});
+
+// Progressive Web App (PWA) Prompt (If applicable)
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show install button or prompt
+});
+
+// Confetti Effect on Order Confirmation (Fun Feature)
+function launchConfetti() {
+  const confetti = document.createElement('div');
+  confetti.style.position = 'fixed';
+  confetti.style.top = '0';
+  confetti.style.left = '0';
+  confetti.style.width = '100%';
+  confetti.style.height = '100%';
+  confetti.style.pointerEvents = 'none';
+  confetti.style.zIndex = '9999';
+  confetti.innerHTML = '<canvas id="confetti-canvas"></canvas>';
+  document.body.appendChild(confetti);
+
+  // Simple confetti library simulation (use a library like confetti.js for real effect)
+  setTimeout(() => {
+    document.body.removeChild(confetti);
+  }, 3000);
+}
+
+// Call launchConfetti in confirmOrder after adding to cart
+// Modify confirmOrder to include this
+function confirmOrder() {
+  if (currentOffer) {
+    document.getElementById('loading').style.display = 'block';
+    setTimeout(() => {
+      const name = currentOffer.getAttribute('data-name');
+      const price = currentOffer.getAttribute('data-price');
+      const image = currentOffer.getAttribute('data-image');
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c => c.name === name);
+      if (existing) existing.quantity++;
+      else cart.push({ name, price, image, quantity: 1 });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      document.getElementById('loading').style.display = 'none';
+      closeModal();
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 3000);
+      launchConfetti(); // Add confetti
+      window.location.href = 'cart.html';
+    }, 2000);
+  }
+}
+cart.forEach(item => {
+  cartContainer.innerHTML += `
+    <div class="cart-item">
+      <img src="${item.image}" alt="${item.name}" class="cart-img">
+      <div class="cart-info">
+        <h3>${item.name}</h3>
+        <p>Price: ₹${item.price}</p>
+        <p>Quantity: ${item.quantity}</p>
+      </div>
+    </div>
+  `;
+});
+
+// End of Script
+</script>
+
+</body>
+</html>

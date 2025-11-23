@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodieExpress | Order Confirmation</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif;}
+    body {
+      background: linear-gradient(135deg, #ff8a00, #e52e71);
+      background-size: 300% 300%;
+      animation: gradientMove 10s infinite alternate ease-in-out;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    @keyframes gradientMove {
+      0% {background-position: 0% 50%;}
+      100% {background-position: 100% 50%;}
+    }
+    .confirmation-container {
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 40px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 600px;
+      width: 90%;
+      animation: fadeInUp 1s ease-out;
+    }
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .confirmation-container h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      animation: bounceIn 1.5s ease-out;
+    }
+    @keyframes bounceIn {
+      0% {transform: scale(0.3); opacity: 0;}
+      50% {transform: scale(1.05);}
+      70% {transform: scale(0.9);}
+      100% {transform: scale(1); opacity: 1;}
+    }
+    .confirmation-container p {
+      font-size: 1.2em;
+      margin-bottom: 10px;
+      animation: fadeIn 2s ease-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    .order-details {
+      background: rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: left;
+      animation: slideInLeft 1s ease-out 0.5s both;
+    }
+    @keyframes slideInLeft {
+      from {transform: translateX(-100%); opacity: 0;}
+      to {transform: translateX(0); opacity: 1;}
+    }
+    .order-details h3 {margin-bottom: 15px; color: #ffd700;}
+    .order-items {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+    @media (max-width: 480px) {
+      .order-items {
+        grid-template-columns: 1fr;
+      }
+    }
+    .order-item {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeInUp 1s ease-out 0.7s both;
+    }
+    .order-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .order-item-details h4 {margin-bottom: 5px; font-size: 1em;}
+    .order-item-details p {opacity: 0.8; font-size: 0.9em;}
+    .total {
+      border-top: 1px solid rgba(255,255,255,0.5);
+      padding-top: 10px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      animation: fadeIn 1s ease-out 1s both;
+    }
+    .delivery-info {
+      margin: 20px 0;
+      background: rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 20px;
+      animation: slideInRight 1s ease-out 0.8s both;
+    }
+    @keyframes slideInRight {
+      from {transform: translateX(100%); opacity: 0;}
+      to {transform: translateX(0); opacity: 1;}
+    }
+    .delivery-info h3 {margin-bottom: 15px; color: #ffd700;}
+    .delivery-info p {margin-bottom: 5px;}
+    .order-tips {
+      background: rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px 0;
+      animation: fadeInUp 1s ease-out 1.2s both;
+    }
+    .order-tips h3 {margin-bottom: 15px; color: #ffd700;}
+    .order-tips ul {text-align: left; padding-left: 20px;}
+    .order-tips li {margin-bottom: 10px;}
+    .promo-section {
+      background: rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px 0;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% {transform: scale(1);}
+      50% {transform: scale(1.02);}
+      100% {transform: scale(1);}
+    }
+    .promo-section h3 {margin-bottom: 15px; color: #ffd700;}
+    .promo-section p {margin-bottom: 10px;}
+    .track-btn {
+      background: #ffd700;
+      color: #000;
+      border: none;
+      border-radius: 20px;
+      padding: 15px 30px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1em;
+      margin: 20px 10px;
+      transition: 0.3s;
+      animation: fadeIn 1s ease-out 1.5s both;
+    }
+    .track-btn:hover {background: #fff; transform: scale(1.05);}
+    .deliver-btn {
+      background: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 15px 30px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1em;
+      margin: 20px 10px;
+      transition: 0.3s;
+      animation: fadeIn 1s ease-out 1.7s both;
+    }
+    .deliver-btn:hover {background: #218838; transform: scale(1.05);}
+    .deliver-btn:disabled {
+      background: #6c757d;
+      cursor: not-allowed;
+    }
+    .back-home {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: 0.3s;
+      animation: fadeIn 1s ease-out 2s both;
+    }
+    .back-home:hover {background: rgba(255,255,255,0.3); transform: scale(1.05);}
+  </style>
+</head>
+<body>
+  <div class="confirmation-container">
+    <h1>🎉 Order Confirmed!</h1>
+    <p>Thank you for ordering with FoodieExpress. Your delicious food is on the way!</p>
+
+    <div class="order-details" id="orderDetails">
+      <!-- Order details will be loaded here -->
+    </div>
+
+    <div class="delivery-info" id="deliveryInfo">
+      <!-- Delivery info will be loaded here -->
+    </div>
+
+    <div class="order-tips">
+      <h3>Order Tips</h3>
+      <ul>
+        <li>Keep your phone on for delivery updates.</li>
+        <li>Ensure someone is available at the delivery location.</li>
+        <li>Check the food upon arrival for quality.</li>
+        <li>Rate your experience to help us improve!</li>
+      </ul>
+    </div>
+
+    <div class="promo-section">
+      <h3>Exclusive Offer!</h3>
+      <p>Get 20% off on your next order with code: FOODIE20</p>
+      <p>Valid for orders above ₹500. Hurry, offer ends soon!</p>
+    </div>
+
+    <button class="track-btn" onclick="window.location.href='tracker.html'">Track Order</button>
+    <button class="deliver-btn" id="deliverBtn" onclick="markAsDelivered()">Mark as Delivered</button>
+    <button class="back-home" onclick="window.location.href='index.html'">Back to Home</button>
+  </div>
+
+  <script>
+    function loadOrderDetails() {
+      const orderDetails = JSON.parse(localStorage.getItem("orderDetails"));
+      if (!orderDetails) {
+        document.querySelector('.confirmation-container').innerHTML = '<h1>No Order Found</h1><p>Please place an order first.</p><button class="back-home" onclick="window.location.href=\'index.html\'">Back to Home</button>';
+        return;
+      }
+
+      // Load order items with images in a grid layout
+      const itemsHtml = orderDetails.items.map(item => `
+        <div class="order-item">
+          <img src="${item.image || item.img}" alt="${item.name}">
+          <div class="order-item-details">
+            <h4>${item.name}</h4>
+            <p>Quantity: ${item.quantity} | Price: ₹${item.price} each</p>
+            <p>Total: ₹${(item.price * item.quantity).toFixed(2)}</p>
+          </div>
+        </div>
+      `).join('');
+      const orderDetailsDiv = document.getElementById('orderDetails');
+      orderDetailsDiv.innerHTML = `
+        <h3>Order Summary</h3>
+        <div class="order-items">${itemsHtml}</div>
+        <div class="total">
+          <span>Total:</span>
+          <span>₹${orderDetails.total.toFixed(2)}</span>
+        </div>
+      `;
+
+      // Load delivery info
+      const deliveryInfoDiv = document.getElementById('deliveryInfo');
+      deliveryInfoDiv.innerHTML = `
+        <h3>Delivery Details</h3>
+        <p><strong>Estimated Time:</strong> ${orderDetails.estimatedTime} minutes</p>
+        <p><strong>Delivery Person:</strong> ${orderDetails.deliveryPerson}</p>
+        <p><strong>Payment Method:</strong> ${orderDetails.paymentMethod === 'online' ? 'Online Payment' : 'Cash on Delivery'}</p>
+        <p><strong>Delivery Location:</strong> ${orderDetails.location}</p>
+        <p><strong>Status:</strong> <span id="status">${orderDetails.delivered ? 'Delivered' : 'On the way'}</span></p>
+      `;
+
+      // Disable deliver button if already delivered
+      if (orderDetails.delivered) {
+        document.getElementById('deliverBtn').disabled = true;
+        document.getElementById('deliverBtn').textContent = 'Already Delivered';
+      }
+    }
+
+    function markAsDelivered() {
+      const orderDetails = JSON.parse(localStorage.getItem("orderDetails"));
+      if (orderDetails) {
+        orderDetails.delivered = true;
+        orderDetails.date = new Date().toISOString(); // Add delivery date
+        localStorage.setItem("orderDetails", JSON.stringify(orderDetails));
+
+        // Store the delivered order in allOrders
+        let allOrders = JSON.parse(localStorage.getItem("allOrders")) || [];
+        allOrders.push(orderDetails);
+        localStorage.setItem("allOrders", JSON.stringify(allOrders));
+
+        document.getElementById('status').textContent = 'Delivered';
+        document.getElementById('deliverBtn').disabled = true;
+        document.getElementById('deliverBtn').textContent = 'Already Delivered';
+        alert('Order marked as delivered successfully! It has been stored in your order history.');
+      }
+    }
+
+    // Load order details on page load
+    loadOrderDetails();
+  </script>
+</body>
+</html>
